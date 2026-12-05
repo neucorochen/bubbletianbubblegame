@@ -309,20 +309,20 @@ canvas {
   background: linear-gradient(180deg, #ffffff 0%, #edf8ff 100%);
   border: 1px solid #96cde8;
   border-radius: 12px;
-  padding: 12px;
+  padding: 10px 12px;
   box-shadow:
     0 3px 8px rgba(15, 95, 150, 0.09),
     inset 0 1px 0 #ffffff;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 7px;
 }
 
 .card-title {
   font-size: 15px;
   font-weight: 900;
   color: #0b4a78;
-  padding-bottom: 5px;
+  padding-bottom: 4px;
   border-bottom: 1.5px solid #cbe7f7;
   text-shadow: 0 1px 0 #ffffff, 0 2px 3px rgba(15, 110, 175, 0.14);
 }
@@ -337,7 +337,7 @@ canvas {
 }
 
 .stat-row strong {
-  font-size: 22px;
+  font-size: 21px;
   font-weight: 900;
   color: #08446e;
   text-shadow: 0 1px 0 #ffffff, 0 2px 4px rgba(8, 85, 140, 0.18);
@@ -355,7 +355,7 @@ canvas {
 }
 
 .progress-track {
-  height: 13px;
+  height: 12px;
   border-radius: 999px;
   background: #d8eefb;
   border: 1px solid #96cde8;
@@ -374,6 +374,45 @@ canvas {
   width: 100%;
 }
 
+/* Мини-панель трека и автора */
+.track-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 7px 8px;
+  border-radius: 10px;
+  background: rgba(215, 242, 255, 0.55);
+  border: 1px solid #b8def2;
+}
+
+.track-title {
+  font-size: 12px;
+  font-weight: 900;
+  color: #094570;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+}
+
+.track-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+}
+
+.track-btn {
+  padding: 6px 8px;
+  font-size: 12px;
+}
+
+.track-author {
+  font-size: 11px;
+  font-weight: 800;
+  color: #2f6c94;
+  text-align: center;
+}
+
 /* Кнопки с желейной физикой */
 .btn-glass,
 .btn-lime {
@@ -382,7 +421,7 @@ canvas {
 }
 
 .btn-glass {
-  padding: 9px 12px;
+  padding: 8px 12px;
   border-radius: 10px;
   border: 1px solid #7ebce0;
   font-family: inherit;
@@ -399,7 +438,7 @@ canvas {
 
 .btn-lime,
 .btn-glass.is-on {
-  padding: 9px 14px;
+  padding: 8px 14px;
   border-radius: 10px;
   border: 1px solid #6eb01c;
   font-family: inherit;
@@ -438,10 +477,10 @@ canvas {
 }
 
 .hint-text {
-  margin: 2px 0 0;
+  margin: 0;
   font-size: 12px;
   font-weight: 700;
-  line-height: 1.45;
+  line-height: 1.4;
   color: #367199;
 }
 
@@ -449,12 +488,12 @@ canvas {
 .mascot-box {
   position: relative;
   flex: 1;
-  min-height: 185px;
+  min-height: 150px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
-  padding-top: 46px;
+  padding-top: 42px;
   pointer-events: none;
 }
 
@@ -470,7 +509,7 @@ canvas {
 
 .mascot-img {
   display: block;
-  width: 155px;
+  width: 142px;
   height: auto;
   filter: drop-shadow(0 8px 12px rgba(10, 95, 150, 0.24));
   will-change: transform;
@@ -534,7 +573,7 @@ canvas {
   100% { opacity: 1; transform: translate3d(-50%, 0, 0) scale(1, 1); }
 }
 
-/* Экран проигрыша */
+/* Модальные окна */
 .overlay {
   position: absolute;
   inset: 0;
@@ -543,6 +582,7 @@ canvas {
   align-items: center;
   justify-content: center;
   padding: 20px;
+  z-index: 20;
 }
 
 .overlay.show {
@@ -551,8 +591,8 @@ canvas {
 
 .overlay-card {
   width: 100%;
-  max-width: 300px;
-  padding: 24px 20px;
+  max-width: 310px;
+  padding: 22px 18px;
   text-align: center;
   border-radius: 16px;
   background: linear-gradient(180deg, #ffffff 0%, #e5f5fd 100%);
@@ -562,17 +602,28 @@ canvas {
 
 .overlay-card h2 {
   margin: 0 0 8px;
-  font-size: 25px;
+  font-size: 23px;
   font-weight: 900;
   color: #0b4a78;
   text-shadow: 0 1px 0 #ffffff, 0 2px 4px rgba(10, 85, 140, 0.18);
 }
 
 .overlay-card p {
-  margin: 0 0 18px;
-  font-size: 16px;
+  margin: 0 0 16px;
+  font-size: 14px;
   font-weight: 800;
+  line-height: 1.35;
   color: #1d5b86;
+}
+
+.confirm-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.confirm-actions button {
+  flex: 1;
 }
 
 /* --- МОБИЛЬНАЯ ВЕРСИЯ (ВСЁ В ОДИН ЭКРАН БЕЗ ПРОКРУТКИ + ОПТИМИЗАЦИЯ) --- */
@@ -605,12 +656,12 @@ canvas {
   }
 
   .aero-header {
-    padding: 5px 10px;
+    padding: 4px 10px;
     border-radius: 9px 9px 0 0;
   }
 
   .brand-logo {
-    font-size: 15px;
+    font-size: 14px;
     -webkit-text-stroke: 3.5px #0b5d8a;
   }
 
@@ -623,8 +674,8 @@ canvas {
     min-height: 0;
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    padding: 6px;
+    gap: 5px;
+    padding: 5px;
   }
 
   .side-col {
@@ -636,7 +687,7 @@ canvas {
     flex-direction: row;
     justify-content: space-around;
     align-items: center;
-    padding: 5px 10px;
+    padding: 4px 10px;
     gap: 10px;
     border-radius: 10px;
   }
@@ -651,7 +702,7 @@ canvas {
   }
 
   .stat-row strong {
-    font-size: 16px;
+    font-size: 15px;
   }
 
   .game-card {
@@ -675,10 +726,10 @@ canvas {
     order: 3;
     flex-direction: row;
     align-items: center;
-    padding: 5px 8px;
-    gap: 8px;
+    padding: 4px 8px;
+    padding-right: 72px;
+    gap: 6px;
     border-radius: 10px;
-    padding-right: 76px;
   }
 
   .card-drop .card-title {
@@ -692,23 +743,25 @@ canvas {
 
   .progress-track {
     flex: 1;
-    height: 10px;
+    height: 9px;
   }
 
   .card-drop .btn-lime {
     width: auto;
-    padding: 6px 10px;
-    font-size: 12px;
+    padding: 5px 9px;
+    font-size: 11px;
     white-space: nowrap;
   }
 
   .card-controls {
     order: 4;
     flex-direction: row;
-    padding: 5px 8px;
-    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 4px 8px;
+    padding-right: 72px;
+    gap: 5px;
     border-radius: 10px;
-    padding-right: 76px;
   }
 
   .card-controls .card-title,
@@ -716,9 +769,34 @@ canvas {
     display: none;
   }
 
-  .card-controls .btn-glass {
-    padding: 6px 8px;
-    font-size: 12px;
+  .card-controls > .btn-glass {
+    width: auto;
+    flex: 1 1 auto;
+    padding: 5px 7px;
+    font-size: 11px;
+  }
+
+  .track-panel {
+    flex: 2 1 150px;
+    padding: 3px 6px;
+    gap: 2px;
+  }
+
+  .track-title {
+    font-size: 10px;
+  }
+
+  .track-controls {
+    gap: 4px;
+  }
+
+  .track-btn {
+    padding: 3px 5px;
+    font-size: 10px;
+  }
+
+  .track-author {
+    font-size: 9px;
   }
 
   .mascot-box {
@@ -731,12 +809,12 @@ canvas {
   }
 
   .mascot-img {
-    width: 68px;
+    width: 62px;
   }
 
   .speech-bubble {
     top: auto;
-    bottom: 72px;
+    bottom: 68px;
     left: auto;
     right: 0;
     transform: translate3d(0, 8px, 0) scale(0.6);
@@ -747,7 +825,7 @@ canvas {
 
   .speech-bubble::after {
     left: auto;
-    right: 22px;
+    right: 20px;
     transform: rotate(45deg);
   }
 
