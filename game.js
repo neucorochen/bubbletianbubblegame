@@ -8,6 +8,12 @@ const dropBar = document.getElementById("dropBar");
 const resetBtn = document.getElementById("resetBtn");
 const swapBtn = document.getElementById("swapBtn");
 const musicBtn = document.getElementById("musicBtn");
+const trackTitleEl = document.getElementById("trackTitleEl");
+const nextTrackBtn = document.getElementById("nextTrackBtn");
+const loopTrackBtn = document.getElementById("loopTrackBtn");
+const confirmResetOverlay = document.getElementById("confirmResetOverlay");
+const confirmResetYes = document.getElementById("confirmResetYes");
+const confirmResetNo = document.getElementById("confirmResetNo");
 const gameOverOverlay = document.getElementById("gameOverOverlay");
 const finalScoreText = document.getElementById("finalScoreText");
 const playAgainBtn = document.getElementById("playAgainBtn");
@@ -404,12 +410,25 @@ function startNewGame() {
   particles = [];
   fallingBubbles = [];
   gameOver = false;
+  confirmResetOverlay.classList.remove("show");
   gameOverOverlay.classList.remove("show");
   fillInitialRows(5, true);
   currentColor = pickColor();
   nextColor = pickColor();
   updateHUD();
   saveState();
+}
+
+function openResetConfirm() {
+  if (confirmResetOverlay) {
+    confirmResetOverlay.classList.add("show");
+  }
+}
+
+function closeResetConfirm() {
+  if (confirmResetOverlay) {
+    confirmResetOverlay.classList.remove("show");
+  }
 }
 
 function swapBubbles() {
@@ -603,7 +622,6 @@ function snapBullet() {
       SoundFX.playDrop();
     }
 
-    // Девочка подбадривает, только если лопнуло 4 и более шариков
     if (!checkBoardCleared()) {
       const totalPopped = cluster.length + dropped;
       if (totalPopped >= 4) {
@@ -1142,13 +1160,28 @@ window.addEventListener("keydown", (e) => {
 });
 
 swapBtn.addEventListener("click", swapBubbles);
-resetBtn.addEventListener("click", startNewGame);
+resetBtn.addEventListener("click", openResetConfirm);
+confirmResetYes.addEventListener("click", startNewGame);
+confirmResetNo.addEventListener("click", closeResetConfirm);
 playAgainBtn.addEventListener("click", startNewGame);
 
 musicBtn.addEventListener("click", async () => {
-  const isOn = await BgMusic.toggle();
+  await BgMusic.toggle();
+});
+
+nextTrackBtn.addEventListener("click", () => {
+  BgMusic.nextTrack(false);
+});
+
+loopTrackBtn.addEventListener("click", () => {
+  BgMusic.toggleLoop();
+});
+
+BgMusic.setListener(({ isOn, isLooping, title }) => {
   musicBtn.textContent = isOn ? "🎵 музыка: вкл" : "🎵 музыка: выкл";
   musicBtn.classList.toggle("is-on", isOn);
+  trackTitleEl.textContent = `♪ ${title}`;
+  loopTrackBtn.classList.toggle("is-on", isLooping);
 });
 
 document.querySelectorAll("button").forEach((btn) => {
