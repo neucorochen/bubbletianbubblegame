@@ -405,15 +405,15 @@ canvas {
 .track-btn,
 .track-btn.is-on {
   width: 100%;
-  height: 28px;
-  min-height: 28px;
-  max-height: 28px;
-  padding: 0 6px;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  padding: 6px 8px;
   font-size: 12px;
-  line-height: 26px;
+  line-height: 1.2;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow: visible;
+  text-overflow: clip;
 }
 
 .track-author {
