@@ -401,9 +401,13 @@ canvas {
   gap: 5px;
 }
 
-.track-btn {
+.track-btn,
+.track-btn.is-on {
+  width: 100%;
   padding: 6px 8px;
   font-size: 12px;
+  line-height: 1.15;
+  white-space: nowrap;
 }
 
 .track-author {
@@ -670,7 +674,7 @@ canvas {
   }
 
   .aero-body {
-    flex: 1;
+    flex: 1 1 auto;
     min-height: 0;
     display: flex;
     flex-direction: column;
@@ -684,6 +688,7 @@ canvas {
 
   .card-stats {
     order: 1;
+    flex: 0 0 auto;
     flex-direction: row;
     justify-content: space-around;
     align-items: center;
@@ -707,7 +712,7 @@ canvas {
 
   .game-card {
     order: 2;
-    flex: 1;
+    flex: 1 1 auto;
     min-height: 0;
     padding: 4px;
     display: flex;
@@ -717,6 +722,7 @@ canvas {
 
   .game-wrap {
     height: 100%;
+    max-height: 100%;
     width: auto;
     max-width: 100%;
     aspect-ratio: 480 / 660;
@@ -724,6 +730,7 @@ canvas {
 
   .card-drop {
     order: 3;
+    flex: 0 0 auto;
     flex-direction: row;
     align-items: center;
     padding: 4px 8px;
@@ -755,6 +762,7 @@ canvas {
 
   .card-controls {
     order: 4;
+    flex: 0 0 auto;
     flex-direction: row;
     flex-wrap: wrap;
     align-items: center;
@@ -769,15 +777,18 @@ canvas {
     display: none;
   }
 
-  .card-controls > .btn-glass {
+  .card-controls > .btn-glass,
+  .card-controls > .btn-glass.is-on {
     width: auto;
     flex: 1 1 auto;
     padding: 5px 7px;
     font-size: 11px;
+    line-height: 1.15;
   }
 
   .track-panel {
     flex: 2 1 150px;
+    min-width: 0;
     padding: 3px 6px;
     gap: 2px;
   }
@@ -787,12 +798,18 @@ canvas {
   }
 
   .track-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     gap: 4px;
   }
 
-  .track-btn {
+  .track-btn,
+  .track-btn.is-on {
+    width: 100%;
     padding: 3px 5px;
     font-size: 10px;
+    line-height: 1.15;
+    white-space: nowrap;
   }
 
   .track-author {
