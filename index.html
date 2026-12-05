@@ -149,6 +149,20 @@
       <section class="game-card">
         <div class="game-wrap">
           <canvas id="game" width="480" height="660"></canvas>
+
+          <!-- Окно подтверждения перезапуска -->
+          <div class="overlay" id="confirmResetOverlay">
+            <div class="overlay-card">
+              <h2>начать заново?</h2>
+              <p>текущий прогресс сбросится. ты правда хочешь начать заново?</p>
+              <div class="confirm-actions">
+                <button class="btn-lime" id="confirmResetYes">да, начать</button>
+                <button class="btn-glass" id="confirmResetNo">отмена</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Экран проигрыша -->
           <div class="overlay" id="gameOverOverlay">
             <div class="overlay-card">
               <h2>игра окончена</h2>
@@ -186,6 +200,16 @@
         <div class="aero-card card-controls">
           <div class="card-title">управление</div>
           <button class="btn-glass full-w" id="musicBtn">🎵 музыка: выкл</button>
+
+          <div class="track-panel">
+            <div class="track-title" id="trackTitleEl">♪ Aero Breeze</div>
+            <div class="track-controls">
+              <button class="btn-glass track-btn" id="nextTrackBtn" title="Следующий трек">⏭ трек</button>
+              <button class="btn-glass track-btn" id="loopTrackBtn" title="Зациклить трек">🔁 цикл</button>
+            </div>
+            <div class="track-author">автор: DJ_Vinograd</div>
+          </div>
+
           <button class="btn-glass full-w" id="resetBtn">начать заново</button>
           <p class="hint-text">
             клик — выстрел<br />
